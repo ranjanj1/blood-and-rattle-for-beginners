@@ -1,0 +1,10 @@
+fn price_after(price: u32, coupon: u32) -> u32
+    ensures { result ≤ price }
+{
+    if coupon > price { coupon - price } else { price - coupon }
+}
+
+#[unconfined]
+fn main() {
+    println!("You pay {}", price_after(50, 20));
+}

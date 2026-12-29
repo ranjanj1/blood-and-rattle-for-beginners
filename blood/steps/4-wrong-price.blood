@@ -1,0 +1,9 @@
+namespace shop
+
+pub fn price_after(price: u32, coupon: u32) -> u32 {
+    if coupon > price { coupon - price } else { price - coupon }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("You pay ${price_after(10, 100)}\n")?
+}

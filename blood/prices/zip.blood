@@ -1,0 +1,24 @@
+namespace zip
+
+pub struct Zipped { pub bytes: Vec<u8>, pub back: Vec<u8> }
+
+pub fn zip(file: [u8]) -> Zipped
+{
+    let bytes = zlib.deflate(file)
+    let back = zlib.inflate_raw(bytes, file.len()) ?? []
+    Zipped { bytes, back }
+}
+
+pub fn main() needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError } {
+    let names = std.os.args()
+    let file = std.sys.Fs.read(names[0])?
+    let zipped = zip(file)
+    std.sys.Fs.write(names[1], zipped.bytes)?
+    std.sys.Stdio.write_out("${file.len()} bytes in, ${zipped.bytes.len()} bytes out\n")?
+}
+
+pub fn same(a: [u8], b: [u8]) -> bool {
+    if a.len() != b.len() { return false }
+    for i in 0..a.len() { if a[i] != b[i] { return false } }
+    true
+}

@@ -1,0 +1,5 @@
+.DS_Store
+.blood/
+build/
+blood/prices/prices.z
+blood/prices/back.txt

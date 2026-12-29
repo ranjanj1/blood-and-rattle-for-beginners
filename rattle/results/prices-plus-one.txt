@@ -1,0 +1,32 @@
+changed files:
+   M examples/zlib/bytes/src/lib.rt
+$ bazel build --define=variant=faster //examples/zlib/compress //examples/zlib/decompress
+INFO: Invocation ID: 35d03b79-1007-4df2-b4da-2ab539ef7eec
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: 2 targets (0 packages loaded, 0 targets configured)
+Analyzing: 2 targets (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed 2 targets (0 packages loaded, 0 targets configured).
+ERROR: /home/runner/work/src/rattle/examples/zlib/bytes/BUILD.bazel:6:15: Checking the theorem of //examples/zlib/bytes:bytes failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //examples/zlib/bytes:bytes) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name bytes --output bazel-out/k8-fastbuild/bin/examples/zlib/bytes/bytes.theorem --threads 12 --logic-hashes ... (remaining 121 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: computed as far as they go, the two types first differ where one has `known.equal_bytes.result + 1` (expected) and the other has `known.equal_bytes.result` (found)
+  --> examples/zlib/bytes/proofs/Lib.antt:97:5
+   |
+97 |     rw (known.split_at.ensures.rest, known.split_at-2.ensures.rest) at
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      expected type `extend_match-ensures-equal {𝓁} record {} known.this-call known.args.s known.args.a known.args.b known.args.len known.args.most (known.words.len + known.equal_bytes.result + 1)`
+      but this has type `take (known.words.len + known.equal_bytes.result) (drop known.args.a known.args.s.now) ≡ take (known.words.len + known.equal_bytes.result) (drop known.args.b known.args.s.now)`
+      `drop known.args.a known.args.s.now` computes no further: `drop` matches on `known.args.a`; `take (known.words.len + known.equal_bytes.result) (drop known.args.a known.args.s.now)`
+      computes no further: `take` matches on `known.words.len + known.equal_bytes.result`
+      (to paste this, add: from Prim.Native.Nat use ◌+◌; from Rattle.bytes.contracts use extend_match-ensures-equal; from native.List use drop)
+
+found 1 error
+INFO: Found 2 targets...
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 20.690s, Critical Path: 19.55s
+INFO: 6 processes: 31 action cache hit, 2 internal, 4 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+plus-one: exit 1, 21 seconds

@@ -1,0 +1,8 @@
+OUR SHOP, PRICE LIST
+
+Coffee cup, price in dollars: 8
+Notebook, price in dollars: 4
+Blue T-shirt, price in dollars: 15
+Red T-shirt, price in dollars: 25
+Desk lamp, price in dollars: 35
+Headphones, price in dollars: 90

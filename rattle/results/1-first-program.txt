@@ -1,0 +1,29 @@
+$ bazel run //shop
+ERROR: /home/runner/work/src/rattle/shop/BUILD.bazel:3:14: Checking the theorem of //shop:shop failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //shop:shop) bazel-out/k8-fastbuild/bin/rattle theorem --crate-name shop --output bazel-out/k8-fastbuild/bin/shop/shop.theorem --threads 12 --logic-hashes bazel-out/k8-fastbuild/bin/bazel/logic.hashes --logic ... (remaining 105 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `price_after` has goals that its tactic doesn't prove
+ --> shop/src/main.rt:1:1
+  |
+1 | fn price_after(price: u32, coupon: u32) -> u32
+  | ^
+      this-call : ThisCall
+      args : { price : ℕ; coupon : ℕ; }
+      ranges : { price : args.price < (2 ^ 32); coupon : args.coupon < (2 ^ 32); }
+    goal overflow_sub-result, line 3 : args.coupon ≤ args.price
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌≤◌ known.args.coupon known.args.price`, at `known.args.coupon` = `1`, `known.args.price` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.shop.crate.needs use price_after-overflow_sub-result-goal
+      pub price_after-overflow_sub-result {𝓁} : price_after-overflow_sub-result-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      price_after-overflow_sub-result known = grind_qf
+
+found 1 error
+Target //shop:shop failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+ERROR: Build did NOT complete successfully
+ERROR: Build failed. Not running target

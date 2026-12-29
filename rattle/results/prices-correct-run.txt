@@ -1,0 +1,19 @@
++ /home/runner/work/logs/programs/correct/compress
++ /home/runner/work/logs/programs/correct/decompress
++ wc -c prices.txt prices.z back.txt
+218 prices.txt
+128 prices.z
+218 back.txt
+564 total
++ cmp prices.txt back.txt
++ echo 'the same file'
+the same file
++ cat back.txt
+OUR SHOP, PRICE LIST
+
+Coffee cup, price in dollars: 8
+Notebook, price in dollars: 4
+Blue T-shirt, price in dollars: 15
+Red T-shirt, price in dollars: 25
+Desk lamp, price in dollars: 35
+Headphones, price in dollars: 90

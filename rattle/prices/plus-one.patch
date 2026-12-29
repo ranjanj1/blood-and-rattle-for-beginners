@@ -1,0 +1,11 @@
+--- a/rattle/examples/zlib/bytes/src/lib.rt
++++ b/rattle/examples/zlib/bytes/src/lib.rt
+@@ -169,7 +169,7 @@
+     'words: while most - len >= 8 {
+         let (x, y) = (load64(a, len), load64(b, len));
+         if x != y {
+-            return len + equal_bytes(x, y);
++            return len + equal_bytes(x, y) + 1;
+         }
+         len += 8;
+     }

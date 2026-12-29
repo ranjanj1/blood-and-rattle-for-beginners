@@ -1,0 +1,5 @@
+$ bazel run //shop
+Target //shop:shop up-to-date:
+  bazel-bin/shop/shop
+You pay 90
+exit 0

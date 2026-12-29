@@ -1,0 +1,9 @@
+fn price_after(price: u32, coupon: u32) -> u32
+{
+    price - coupon
+}
+
+#[unconfined]
+fn main() {
+    println!("You pay {}", price_after(50, 20));
+}

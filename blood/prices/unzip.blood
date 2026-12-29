@@ -1,0 +1,9 @@
+namespace unzip
+
+pub fn main() needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, zlib.Error } {
+    let names = std.os.args()
+    let zipped = std.sys.Fs.read(names[0])?
+    let file = zlib.inflate(zipped, zlib.Options { max_out: 100_000_000 })?
+    std.sys.Fs.write(names[1], file)?
+    std.sys.Stdio.write_out("${zipped.len()} bytes in, ${file.len()} bytes out\n")?
+}

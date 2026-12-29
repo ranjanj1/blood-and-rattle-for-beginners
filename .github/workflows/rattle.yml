@@ -1,0 +1,41 @@
+# Builds the shop program in Rattle on a free GitHub machine. Start it by hand: Actions, Rattle, Run workflow.
+name: Rattle
+
+on:
+  workflow_dispatch:
+    inputs:
+      what:
+        description: What to build
+        type: choice
+        options: ["my program", "all five steps"]
+        default: my program
+
+permissions:
+  contents: read
+
+env:
+  RATTLE_COMMIT: 3237c1496bb7566637d2bacf51c67d8c984d4e56
+  RATTLE_SHA256: f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0
+
+jobs:
+  shop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Get our files
+        uses: actions/checkout@v4
+      - name: Load finished parts of earlier runs
+        id: kept
+        uses: actions/cache/restore@v4
+        with: { path: ~/kept, key: "rattle-${{ github.run_id }}", restore-keys: rattle- }
+      - name: Get Rattle
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: scripts/get-rattle.sh
+      - name: Build Rattle's standard library (slow the first time)
+        run: cd "$RATTLE_DIR" && bazel build //library/std
+      - name: Build and run the shop
+        run: scripts/build-shop.sh "${{ inputs.what }}"
+      - name: Keep the finished parts for the next run
+        if: ${{ !cancelled() && steps.kept.outputs.cache-matched-key == '' }}
+        uses: actions/cache/save@v4
+        with: { path: ~/kept, key: "rattle-${{ github.run_id }}" }

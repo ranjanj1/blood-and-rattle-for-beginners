@@ -81,7 +81,7 @@ Rattle needs Linux, and its page says that building Rattle itself takes four to 
 3. Choose **Rattle** on the left, then **Run workflow**. Pick one:
    - `my program` builds `rattle/shop/src/main.rt`. Change that file and run it again to try your own code.
    - `all five steps` builds every step of the video.
-4. Open the run. The answer is on its page, under the summary.
+4. Open the run. The first one takes about 12 minutes. The answer is on its page, under the summary.
 
 | Step | Price, coupon | What happens |
 |---|---|---|
